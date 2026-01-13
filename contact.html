@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAREVIA TECH INFO | Contact</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+/* ===== BODY ===== */
+body{
+  min-height:100vh;
+  background: radial-gradient(circle at top, #0a1a2f, #000 70%);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+  overflow:hidden;
+}
+
+/* ===== INTRO ANIMATION WRAPPER ===== */
+.page-wrapper{
+  animation: pageFade 1.2s ease forwards;
+}
+
+/* ===== MAIN CARD ===== */
+.contact-page{
+  width:100%;
+  max-width:600px;
+  padding:55px 35px;
+  text-align:center;
+  background: linear-gradient(180deg, rgba(0,153,255,0.12), rgba(0,0,0,0.95));
+  border-radius:20px;
+  border:1px solid rgba(0,153,255,0.35);
+  box-shadow:0 0 60px rgba(0,153,255,0.35);
+  transform:translateY(40px);
+  opacity:0;
+  animation: cardEnter 1.2s ease forwards;
+  animation-delay:0.3s;
+}
+
+/* ===== BRAND NAME ===== */
+.contact-page h1{
+  font-size:36px;
+  font-weight:700;
+  letter-spacing:2px;
+  color:#00aaff;
+  margin-bottom:12px;
+  opacity:0;
+  animation:textReveal 1s ease forwards;
+  animation-delay:0.9s;
+}
+
+/* ===== TAGLINE ===== */
+.contact-page p{
+  font-size:14px;
+  color:#9fbcd1;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  margin-bottom:45px;
+  opacity:0;
+  animation:textReveal 1s ease forwards;
+  animation-delay:1.1s;
+}
+
+/* ===== CONTACT BOX ===== */
+.contact-box{
+  background:rgba(0,0,0,0.75);
+  padding:32px;
+  border-radius:16px;
+  border:1px solid rgba(0,153,255,0.4);
+  opacity:0;
+  transform:scale(0.9);
+  animation: boxPop 1s ease forwards;
+  animation-delay:1.4s;
+}
+
+/* ===== LABEL ===== */
+.contact-label{
+  display:block;
+  font-size:13px;
+  color:#7fbfff;
+  letter-spacing:1px;
+  margin-bottom:12px;
+}
+
+/* ===== NUMBER ===== */
+.contact-number{
+  font-size:22px;
+  font-weight:600;
+  color:#fff;
+  text-decoration:none;
+  transition:0.3s ease;
+}
+
+.contact-number:hover{
+  color:#00aaff;
+  text-shadow:0 0 15px rgba(0,170,255,0.9);
+}
+
+/* ===== KEYFRAMES ===== */
+@keyframes pageFade{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+@keyframes cardEnter{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes textReveal{
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes boxPop{
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:480px){
+  .contact-page{
+    padding:45px 25px;
+  }
+  .contact-page h1{
+    font-size:28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+  <div class="contact-page">
+    <h1>MAREVIA GRAPHICS</h1>
+    <p>Creative • DESIGNER • AI GENERATOR</p>
+
+    <div class="contact-box">
+      <span class="contact-label">Contact Number</span>
+      <a href="tel:+923326274240" class="contact-number">
+        +92 332 627 4240
+      </a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

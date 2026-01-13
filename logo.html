@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logo Portfolio | MAREVIA TECH INFO</title>
+
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    background: #0f172a;
+    color: white;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10%;
+    background: #020617;
+}
+
+.brand{
+    font-size: 24px;
+}
+
+.navbar nav a{
+    color: white;
+    text-decoration: none;
+    margin-left: 30px;
+}
+
+/* ===== LOGO SECTION ===== */
+.logo-section{
+    padding: 90px 10%;
+    text-align: center;
+}
+
+.logo-section h2{
+    font-size: 38px;
+    margin-bottom: 50px;
+}
+
+/* ===== LOGO GRID (3 PER ROW) ===== */
+.logo-container{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+/* ===== LOGO CARD ===== */
+.logo-card{
+    background: #020617;
+    padding: 50px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.4s ease;
+}
+
+.logo-card:hover{
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+}
+
+/* ===== LOGO IMAGE FIX (BIGGER SIZE) ===== */
+.logo-img{
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-img img{
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* ===== MODAL (FULLSCREEN LOGO) ===== */
+.modal{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.4s ease;
+    z-index: 999;
+}
+
+.modal.active{
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal img{
+    max-width: 85%;
+    max-height: 85%;
+    animation: zoomIn 0.4s ease;
+}
+
+.close{
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes zoomIn{
+    from{
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    to{
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width: 900px){
+    .logo-container{
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px){
+    .logo-container{
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="navbar">
+    <h1 class="brand">MAREVIA TECH INFO</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<!-- ===== LOGO PORTFOLIO ===== -->
+<section class="logo-section">
+    <h2>My Logo Designs</h2>
+
+    <div class="logo-container">
+
+        <div class="logo-card" onclick="openModal(this)">
+            <div class="logo-img"><img src="logos/WhatsApp Image 2026-01-01 at 12.20.38 PM.jpeg"></div>
+        </div>
+
+        <div class="logo-card" onclick="openModal(this)">
+            <div class="logo-img"><img src="logos/WhatsApp Image 2026-01-01 at 12.20.39 PM (1).jpeg"></div>
+        </div>
+
+        <div class="logo-card" onclick="openModal(this)">
+            <div class="logo-img"><img src="logos/WhatsApp Image 2026-01-01 at 12.20.39 PM (2).jpeg"></div>
+        </div>
+
+        <div class="logo-card" onclick="openModal(this)">
+            <div class="logo-img"><img src="logos/WhatsApp Image 2026-01-01 at 12.20.39 PM.jpeg"></div>
+        </div>
+
+        <div class="logo-card" onclick="openModal(this)">
+            <div class="logo-img"><img src="logos/WhatsApp Image 2026-01-01 at 12.20.40 PM (1).jpeg"></div>
+        </div>
+
+        <div class="logo-card" onclick="openModal(this)">
+            <div class="logo-img"><img src="logos/WhatsApp Image 2026-01-01 at 12.20.40 PM.jpeg"></div>
+        </div>
+
+        <div class="logo-card" onclick="openModal(this)">
+            <div class="logo-img"><img src="logos/WhatsApp Image 2026-01-01 at 12.20.41 PM (1).jpeg"></div>
+        </div>
+
+        <div class="logo-card" onclick="openModal(this)">
+            <div class="logo-img"><img src="logos/WhatsApp Image 2026-01-01 at 12.20.41 PM (2).jpeg"></div>
+        </div>
+
+        <div class="logo-card" onclick="openModal(this)">
+            <div class="logo-img"><img src="logos/WhatsApp Image 2026-01-01 at 12.20.41 PM.jpeg"></div>
+        </div>
+
+        <div class="logo-card" onclick="openModal(this)">
+            <div class="logo-img"><img src="logos/WhatsApp Image 2026-01-01 at 12.20.42 PM (1).jpeg"></div>
+        </div>
+
+        <div class="logo-card" onclick="openModal(this)">
+            <div class="logo-img"><img src="logos/WhatsApp Image 2026-01-01 at 12.20.42 PM.jpeg"></div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ===== MODAL ===== -->
+<div class="modal" id="modal">
+    <span class="close" onclick="closeModal()">✕</span>
+    <img id="modalImg">
+</div>
+
+<script>
+function openModal(card){
+    const imgSrc = card.querySelector("img").src;
+    document.getElementById("modalImg").src = imgSrc;
+    document.getElementById("modal").classList.add("active");
+}
+
+function closeModal(){
+    document.getElementById("modal").classList.remove("active");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Cover Designs | MAREVIA TECH INFO</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+body{
+  background:#0b0b16;
+  color:#fff;
+}
+
+/* ===== HEADER ===== */
+.header{
+  padding:30px 60px;
+}
+.header h1{
+  font-size:42px;
+}
+.header h1 span{
+  color:#7f5cff;
+}
+.header p{
+  color:#aaa;
+  margin-top:8px;
+}
+
+/* ===== GRID ===== */
+.gallery{
+  padding:60px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+/* ===== CARD ===== */
+.card{
+  position:relative;
+  overflow:hidden;
+  border-radius:20px;
+  cursor:pointer;
+  background:#111;
+  box-shadow:0 10px 25px rgba(0,0,0,0.4);
+  transform:translateY(40px);
+  opacity:0;
+  transition:0.8s ease;
+}
+.card.show{
+  transform:translateY(0);
+  opacity:1;
+}
+.card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:0.6s;
+}
+.card:hover img{
+  transform:scale(1.1);
+}
+
+/* ===== OVERLAY ===== */
+.overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,0.8),transparent);
+  display:flex;
+  align-items:flex-end;
+  padding:20px;
+  opacity:0;
+  transition:0.5s;
+}
+.card:hover .overlay{
+  opacity:1;
+}
+.overlay h3{
+  font-size:20px;
+}
+
+/* ===== BACK BUTTON ===== */
+.back{
+  display:inline-block;
+  margin:0 60px;
+  padding:10px 26px;
+  border-radius:30px;
+  text-decoration:none;
+  color:#fff;
+  background:linear-gradient(45deg,#7f5cff,#5ce1e6);
+  box-shadow:0 8px 20px rgba(127,92,255,0.5);
+  transition:0.3s;
+}
+.back:hover{
+  transform:scale(1.05);
+}
+
+/* ===== FULLSCREEN VIEW ===== */
+.viewer{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.9);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+.viewer img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:20px;
+}
+.viewer.active{
+  display:flex;
+}
+
+@media(max-width:600px){
+  .header{padding:25px;}
+  .gallery{padding:30px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>Book <span>Cover</span> Designs</h1>
+  <p>Creative & modern book cover designs</p>
+</div>
+
+<a href="../index.html" class="back">← Back</a>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <div class="card"><img src="book cover/WhatsApp Image 2026-01-01 at 12.21.14 PM.jpeg"><div class="overlay"><h3>Book Cover 01</h3></div></div>
+  <div class="card"><img src="book cover/WhatsApp Image 2026-01-01 at 12.21.15 PM (1).jpeg"><div class="overlay"><h3>Book Cover 02</h3></div></div>
+  <div class="card"><img src="book cover/WhatsApp Image 2026-01-01 at 12.21.15 PM (2).jpeg"><div class="overlay"><h3>Book Cover 03</h3></div></div>
+  <div class="card"><img src="book cover/WhatsApp Image 2026-01-01 at 12.21.15 PM.jpeg"><div class="overlay"><h3>Book Cover 04</h3></div></div>
+ 
+</section>
+
+<!-- FULL VIEW -->
+<div class="viewer" id="viewer">
+  <img src="" id="viewerImg">
+</div>
+
+<script>
+/* Scroll animation */
+const cards=document.querySelectorAll(".card");
+window.addEventListener("scroll",()=>{
+  cards.forEach(c=>{
+    if(c.getBoundingClientRect().top < window.innerHeight-100){
+      c.classList.add("show");
+    }
+  });
+});
+window.dispatchEvent(new Event("scroll"));
+
+/* Fullscreen view */
+const viewer=document.getElementById("viewer");
+const viewerImg=document.getElementById("viewerImg");
+
+cards.forEach(card=>{
+  card.addEventListener("click",()=>{
+    viewerImg.src=card.querySelector("img").src;
+    viewer.classList.add("active");
+  });
+});
+viewer.addEventListener("click",()=>{
+  viewer.classList.remove("active");
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAREVIA GRAPHICS | Creative Design Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="shortcut icon" href="WhatsApp Image 2026-01-12 at 5.22.19 PM (1).jpeg" type="image/x-icon">
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+body{
+  background:#0b0b16;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 60px;
+}
+.logo{
+  font-size:26px;
+  font-weight:700;
+}
+.logo span{ color:#7f5cff; }
+nav a{
+  color:#ccc;
+  margin-left:25px;
+  text-decoration:none !important;
+  transition:.3s;
+}
+nav a:hover,
+nav a.active{ color:#7f5cff; }
+
+/* ===== BUTTONS ===== */
+.btn{
+  text-decoration:none !important;
+  padding:12px 28px;
+  border-radius:30px;
+  transition: all 0.4s ease;
+  display:inline-block;
+}
+.btn.primary{
+  background:linear-gradient(45deg,#7f5cff,#5ce1e6);
+  color:#fff;
+  box-shadow:0 8px 20px rgba(127,92,255,0.5);
+}
+.btn.primary:hover{
+  transform:scale(1.05);
+  box-shadow:0 12px 25px rgba(127,92,255,0.7);
+}
+.btn.outline{
+  border:2px solid #7f5cff;
+  color:#7f5cff;
+  box-shadow:0 0 15px rgba(127,92,255,0.3);
+}
+.btn.outline:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 25px rgba(127,92,255,0.6);
+}
+
+/* ===== HERO ===== */
+.hero{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:80px 60px;
+  flex-wrap:wrap;
+  opacity:0;
+  transform: translateY(50px);
+  animation:introHero 1s forwards ease-out;
+}
+.hero-content{
+  max-width:600px;
+}
+.hero h1{
+  font-size:48px;
+  opacity:0;
+  transform: translateY(20px);
+  animation:fadeUp 1s forwards ease-out 0.5s;
+}
+.hero h1 span{ color:#7f5cff; }
+
+/* ===== TYPING ===== */
+.hero-typing-container{
+  font-size:40px;
+  margin:15px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  opacity:0;
+  transform: translateY(20px);
+  animation:fadeUp 1s forwards ease-out 1.1s;
+}
+.hero-typing-container .static-text{
+  color:#fff;
+}
+#typing-text{
+  color:#7f5cff;
+  border-right:2px solid #7f5cff;
+}
+
+/* ===== HERO BUTTONS ===== */
+.hero-btns{
+  margin-top:25px;
+  opacity:0;
+  transform: translateY(20px);
+  animation:fadeUp 1s forwards ease-out 1.4s;
+}
+
+/* ===== HERO IMAGE FIXED ===== */
+.hero-image{
+  opacity:0;
+  transform:translateY(30px);
+  animation:imageFade 1s forwards ease-out 1.7s;
+}
+.hero-image img{
+  width:340px;
+  max-width:100%;
+  border-radius:20px;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ===== FEATURES ===== */
+.features{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+  padding:60px;
+}
+
+/* ===== CARD ===== */
+.feature-card{
+  text-decoration:none;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:20px;
+  font-weight:600;
+  padding:40px 20px;
+  border-radius:25px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(10px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.4);
+  transition:all 0.5s ease;
+  cursor:pointer;
+  perspective:1000px;
+  border:1px solid rgba(255,255,255,0.1);
+  opacity:0;
+  transform: translateY(50px);
+}
+.feature-card.show{
+  opacity:1;
+  transform: translateY(0);
+  transition: all 0.8s ease-out;
+}
+.feature-card:hover{
+  transform:scale(1.08) rotateX(3deg) rotateY(3deg);
+  background:linear-gradient(135deg,#7f5cff,#5ce1e6);
+  box-shadow:0 15px 25px rgba(127,92,255,0.6);
+}
+
+/* ===== FOOTER ===== */
+footer{
+  text-align:center;
+  padding:30px;
+  color:#777;
+}
+
+/* ===== MOUSE DOT ===== */
+.mouse-dot{
+  position:fixed;
+  width:8px;
+  height:8px;
+  background:#7f5cff;
+  border-radius:50%;
+  pointer-events:none;
+  opacity:0.8;
+  transform: translate(-50%,-50%);
+  transition: all 0.2s ease;
+  z-index:9999;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-15px);}
+}
+@keyframes imageFade{
+  to{opacity:1; transform:translateY(0);}
+}
+@keyframes introHero{
+  to{opacity:1; transform:translateY(0);}
+}
+@keyframes fadeUp{
+  to{opacity:1; transform:translateY(0);}
+}
+/* ===== WHATSAPP FLOAT BUTTON ===== */
+.whatsapp-float{
+  position:fixed;
+  right:25px;
+  bottom:25px;
+  width:60px;
+  height:60px;
+  background:#25D366;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 20px rgba(37,211,102,0.6);
+  z-index:9999;
+  cursor:pointer;
+  transition:.4s;
+}
+.whatsapp-float:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 30px rgba(37,211,102,0.9);
+}
+.whatsapp-float img{
+  width:32px;
+}
+.whatsapp-footer{
+  width:100%;
+  background:rgba(37,211,102,0.12);
+  padding:18px 0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  backdrop-filter:blur(8px);
+}
+
+.whatsapp-footer a{
+  background:#25D366;
+  color:white;
+  padding:14px 34px;
+  border-radius:40px;
+  font-weight:600;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  box-shadow:0 0 25px rgba(37,211,102,0.7);
+  transition:.4s;
+}
+
+.whatsapp-footer a:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 35px rgba(37,211,102,1);
+}
+
+.whatsapp-icon{
+  width:26px;
+  height:26px;
+  fill:white;
+}
+/* ===== FLOATING WHATSAPP BUTTON ===== */
+.whatsapp-float{
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  width:62px;
+  height:62px;
+  background:#25D366;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 25px rgba(37,211,102,0.7);
+  z-index:9999;
+  transition:.4s ease;
+}
+.whatsapp-float:hover{
+  transform:scale(1.12);
+  box-shadow:0 0 40px rgba(37,211,102,1);
+}
+
+.whatsapp-float svg{
+  width:30px;
+  height:30px;
+  fill:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="logo">MAREVIA <span>Graphics</span></div>
+  <nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="contact.html" class="btn">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Creative Designs That <span>Speak</span></h1>
+    <div class="hero-typing-container">
+      <span class="static-text">We serve </span>
+      <span id="typing-text"></span>
+    </div>
+    <div class="hero-btns">
+      <a href="#features" class="btn primary">Portfolio</a>
+      <a href="contact.html" class="btn outline">Hire Me</a>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <img src="WhatsApp Image 2026-01-12 at 5.22.19 PM (1).jpeg">
+  </div>
+</section>
+
+<section id="features" class="features">
+  <a href="cv.html" class="feature-card">RESUME CV</a>
+  <a href="logo.html" class="feature-card">Logos</a>
+  <a href="book-cover.html" class="feature-card">Book Cover</a>
+  <a href="business-cards.html" class="feature-card">Business Card</a>
+  
+  <a href="other.html" class="feature-card">Other Services</a>
+</section>
+<!-- FEATURES -->
+<section id="features" class="features">
+  ...
+</section>
+
+<!-- WHATSAPP BAR (YAHAN LAGAO) -->
+<a href="https://wa.me/923326274240" target="_blank" class="whatsapp-float">
+  <svg viewBox="0 0 32 32">
+    <path d="M16.02 3C9.38 3 4 8.38 4 15.02c0 2.65.88 5.1 2.35 7.07L4 29l7.12-2.27a12 12 0 005.9 1.52c6.64 0 12.02-5.38 12.02-12.02C29.04 8.38 22.66 3 16.02 3zm0 21.82c-1.86 0-3.66-.5-5.23-1.45l-.38-.22-4.22 1.35 1.38-4.1-.25-.42a8.8 8.8 0 01-1.39-4.76c0-4.9 3.98-8.88 8.89-8.88s8.88 3.98 8.88 8.88-3.98 8.6-8.88 8.6zm4.93-6.47c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.6.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.6.07-.27-.14-1.14-.42-2.17-1.34-.8-.71-1.34-1.6-1.5-1.87-.16-.27-.02-.42.12-.56.13-.13.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.04-.34-.02-.48-.07-.14-.6-1.45-.82-1.98-.22-.53-.45-.46-.6-.47h-.51c-.18 0-.48.07-.73.34-.25.27-.96.94-.96 2.29s.98 2.65 1.12 2.84c.14.18 1.94 2.97 4.7 4.17.66.29 1.18.46 1.58.59.66.21 1.26.18 1.73.11.53-.08 1.6-.66 1.82-1.29.22-.63.22-1.17.16-1.29-.07-.12-.25-.18-.52-.32z"/>
+  </svg>
+</a>
+
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 MAREVIA TECH INFO | All Rights Reserved</p>
+</footer>
+
+<script>
+const services=["Logos","Book Cover","Business Card","Resume CV","Other Services"];
+let idx=0, chr=0;
+const typing=document.getElementById("typing-text");
+
+function typeEffect(){
+  if(chr<services[idx].length){
+    typing.textContent+=services[idx].charAt(chr);
+    chr++;
+    setTimeout(typeEffect,100);
+  }else{
+    setTimeout(eraseEffect,1500);
+  }
+}
+function eraseEffect(){
+  if(chr>0){
+    typing.textContent=services[idx].substring(0,chr-1);
+    chr--;
+    setTimeout(eraseEffect,50);
+  }else{
+    idx=(idx+1)%services.length;
+    setTimeout(typeEffect,300);
+  }
+}
+typeEffect();
+
+/* SCROLL SHOW */
+const featureCards=document.querySelectorAll(".feature-card");
+function showCards(){
+  featureCards.forEach(card=>{
+    if(card.getBoundingClientRect().top < window.innerHeight-100){
+      card.classList.add("show");
+    }
+  });
+}
+window.addEventListener("scroll",showCards);
+window.addEventListener("load",showCards);
+
+/* 3D HOVER */
+featureCards.forEach(card=>{
+  card.addEventListener("mousemove",e=>{
+    const r=card.getBoundingClientRect();
+    const x=e.clientX-r.left;
+    const y=e.clientY-r.top;
+    const cx=r.width/2;
+    const cy=r.height/2;
+    const rx=((y-cy)/cy)*8;
+    const ry=((x-cx)/cx)*8;
+    card.style.transform=`scale(1.08) rotateX(${-rx}deg) rotateY(${ry}deg)`;
+  });
+  card.addEventListener("mouseleave",()=>{
+    card.style.transform="scale(1) rotateX(0) rotateY(0)";
+  });
+});
+
+/* MOUSE TRAIL */
+const dots=[],numDots=8;
+for(let i=0;i<numDots;i++){
+  const d=document.createElement("div");
+  d.className="mouse-dot";
+  document.body.appendChild(d);
+  dots.push(d);
+}
+let mouse={x:0,y:0};
+document.addEventListener("mousemove",e=>{
+  mouse.x=e.clientX; mouse.y=e.clientY;
+});
+function animateDots(){
+  let x=mouse.x,y=mouse.y;
+  dots.forEach((d,i)=>{
+    const n=dots[i-1]||{x,y};
+    d.style.left=n.x+"px";
+    d.style.top=n.y+"px";
+    n.x+=(x-n.x)*0.3;
+    n.y+=(y-n.y)*0.3;
+    x=n.x; y=n.y;
+  });
+  requestAnimationFrame(animateDots);
+}
+animateDots();
+</script>
+
+</body>
+</html>
